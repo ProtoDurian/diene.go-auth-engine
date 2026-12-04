@@ -7,7 +7,7 @@ require (
 	github.com/AtomiCloud/diene.go-errors-problems v1.0.0
 	github.com/AtomiCloud/diene.go-interfaces v1.0.2
 	github.com/MicahParks/jwkset v0.11.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 )
 
 require (
