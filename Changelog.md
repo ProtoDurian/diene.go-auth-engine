@@ -1,3 +1,10 @@
+## [1.1.0](https://github.com/ProtoDurian/diene.go-auth-engine/compare/v1.0.1...v1.1.0) (2026-12-28)
+
+
+### ✨ Features ✨
+
+* set idp.audience, or the service does not start any more ([3b9860a](https://github.com/ProtoDurian/diene.go-auth-engine/commit/3b9860a6638aa100d31a56bbcae65c05ceac6cc3))
+
 ## [1.0.1](https://github.com/AtomiCloud/diene.go-auth-engine/compare/v1.0.0...v1.0.1) (2026-07-25)
 
 
