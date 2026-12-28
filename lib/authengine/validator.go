@@ -35,7 +35,8 @@ type ValidatorOptions struct {
 	// Issuer is the expected `iss` claim. It is BAKED build-time configuration:
 	// it must never be sourced from a document fetched at runtime.
 	Issuer string
-	// Audience is the expected `aud` claim for access tokens.
+	// Audience is the expected `aud` claim for access tokens: the resource this
+	// service is registered as. It must not be blank.
 	Audience string
 	// Keys resolves JWKS verification keys.
 	Keys VerificationKeys
@@ -74,7 +75,7 @@ type Validator struct {
 }
 
 // NewValidator creates a validator from options, rejecting a configuration it
-// cannot honour: a blank issuer, a missing key source, a missing problem
+// cannot honour: a blank issuer or audience, a missing key source, a missing problem
 // factory, or a missing clock seam.
 func NewValidator(options ValidatorOptions) (Validator, error) {
 	if options.Problems == nil {
@@ -83,6 +84,10 @@ func NewValidator(options ValidatorOptions) (Validator, error) {
 	if options.Issuer == "" {
 		return Validator{}, options.Problems.Raise(ProblemConfigInvalid,
 			"the OIDC issuer is baked build-time configuration and must not be blank", nil)
+	}
+	if options.Audience == "" {
+		return Validator{}, options.Problems.Raise(ProblemConfigInvalid,
+			"the audience of this service must not be blank: set idp.audience to its resource", nil)
 	}
 	if options.Keys == nil {
 		return Validator{}, options.Problems.Raise(ProblemConfigInvalid,

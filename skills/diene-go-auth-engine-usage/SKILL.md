@@ -16,7 +16,8 @@ Start with the compiling examples in `lib/authengine/example_test.go`,
 
 ## Validation
 
-Build one `authengine.Validator` per issuer at startup. **The OIDC issuer is
+Build one `authengine.Validator` per issuer at startup. It needs the audience of the
+service, its own resource; a blank one is refused there. **The OIDC issuer is
 baked build-time config — never source it from a document.** Feed the validator a
 `VerificationKeys`; use `logto.NewRemoteJWKS` in production and the TestHelper
 fake IdP in tests. Validate the access token with `Validate`; validate a body ID
