@@ -30,15 +30,21 @@ func TestNewValidatorRejectsAnIncompleteConfiguration(t *testing.T) {
 			options: authengine.ValidatorOptions{Problems: problems, Keys: keys, Clock: clock},
 		},
 		{
+			name: "blank audience",
+			options: authengine.ValidatorOptions{
+				Problems: problems, Issuer: testhelper.DefaultIssuer, Keys: keys, Clock: clock,
+			},
+		},
+		{
 			name: "no key source",
 			options: authengine.ValidatorOptions{
-				Problems: problems, Issuer: testhelper.DefaultIssuer, Clock: clock,
+				Problems: problems, Issuer: testhelper.DefaultIssuer, Audience: testhelper.DefaultAudience, Clock: clock,
 			},
 		},
 		{
 			name: "no clock",
 			options: authengine.ValidatorOptions{
-				Problems: problems, Issuer: testhelper.DefaultIssuer, Keys: keys,
+				Problems: problems, Issuer: testhelper.DefaultIssuer, Audience: testhelper.DefaultAudience, Keys: keys,
 			},
 		},
 	}

@@ -7,10 +7,10 @@ downstream nodes.
 
 ## Toolchain
 
-The Nix shells provide Go 1.26.5, golangci-lint, govulncheck, deadcode,
-staticcheck, gofumpt, and gotestsum. Go 1.26.5 is an explicit patch-level
-override of the shared 26.05 package because govulncheck rejects Go 1.26.4 for
-GO-2026-5856. The override remains source-pinned and carries no vulnerability
+The Nix shells provide Go 1.26.12, golangci-lint, govulncheck, deadcode,
+staticcheck, gofumpt, and gotestsum. Go 1.26.12 is an explicit patch-level
+override of the shared 26.05 package because govulncheck rejects the versions
+before it for holes in the standard library. The override remains source-pinned and carries no vulnerability
 exclusion.
 
 ## Repository shape

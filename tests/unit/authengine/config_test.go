@@ -2,6 +2,7 @@ package authengine_test
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 	"time"
 
@@ -145,8 +146,8 @@ func TestConfigBlockSchemaDescribesTheBlock(t *testing.T) {
 		t.Fatalf("expected an idp sub-schema, got %v", properties["idp"])
 	}
 	required, ok := idp["required"].([]any)
-	if !ok || len(required) != 2 {
-		t.Fatalf("expected the issuer and JWKS URI to be required, got %v", idp["required"])
+	if !ok || !slices.Equal(required, []any{"issuer", "audience", "jwksUri"}) {
+		t.Fatalf("expected the issuer, the audience and the JWKS URI to be required, got %v", idp["required"])
 	}
 
 	// The schema must be serializable: the CONFIG library validates a service's

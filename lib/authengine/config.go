@@ -36,7 +36,7 @@ type IDPConfig struct {
 	// platform runs its own provider instance with its own issuer and user pool,
 	// and the issuer is never sourced from a document fetched at runtime.
 	Issuer string `json:"issuer"`
-	// Audience is the resource audience access tokens must carry.
+	// Audience is the resource audience access tokens must carry. It must not be blank.
 	Audience string `json:"audience"`
 	// JWKSURI is the JSON Web Key Set endpoint.
 	JWKSURI string `json:"jwksUri"`
@@ -165,10 +165,10 @@ func idpSchema() map[string]any {
 	return map[string]any{
 		"type":                 "object",
 		"additionalProperties": false,
-		"required":             []any{"issuer", "jwksUri"},
+		"required":             []any{"issuer", "audience", "jwksUri"},
 		"properties": map[string]any{
 			"issuer":           map[string]any{"type": "string", "format": "uri", "minLength": 1},
-			"audience":         map[string]any{"type": "string"},
+			"audience":         map[string]any{"type": "string", "minLength": 1},
 			"jwksUri":          map[string]any{"type": "string", "format": "uri", "minLength": 1},
 			"algorithms":       stringListSchema(),
 			"clockSkewSeconds": map[string]any{"type": "integer", "minimum": 0},
